@@ -2,17 +2,78 @@
 
 <section class="page-404">
   <div class="container">
-    <div class="row img404container">
+
+    <div class="logotile"> <!--/*display: inline-block;*/-->
+      <a href="{{ "/" | relLangURL }}" >
+        <img src="/images/globe-detailed-404.svg"/>
+      </a>
+      <div>
+        <h1>Nichts gefunden</h1>
+        <h2 class="message">Diese Seite erscheint, wenn ich die Seite nicht finden konnte, die sie angefordert haben.</p>
+      </div>
+    </div>
+
+    <div class="actiontile">
+      <div class="tile">
+        <button onclick="history.back()" class="btn btn-main"><i class="icon-arrow-back"></i> Wieder einen Schritt zurück...</button>
+      </div>
+      <div class="tile">
+        <!--<p>Direkt zur Startseite</p>-->
+        <a href="{{ "/" | relLangURL }}" class="btn btn-main"><i class="icon-home"></i> {{ i18n "go_home" | markdownify }} </a>
+      </div>
+      <div class="tile">
+        <a class="btn btn-main" href="https://www.linkedin.com/comm/mynetwork/discovery-see-all?usecase=PEOPLE_FOLLOWS&followMember=jan-seifert-changitor" target="_blank">Folge mir lieber auf LinkedIn</a>
+     </div>
+     <div class="tile">
+     </div>
+    </div>
+    <!--<div class="row img404container">
       <div class="col-md-12 img404">
         <div class="col-md-12 content404">
           <a href="{{ "/" | relLangURL }}" class="btn btn-main"><i class="icon-arrow-back"></i> {{ i18n "go_home" | markdownify }}</a>
-          <a href="https://keksgenuss.de" class="btn btn-main"><i class="icon-disc-outline"></i> {{ i18n "go_cookie" | markdownify }}</a>
-          <h2 class="">{{ i18n "404_message" | markdownify }}</h2>
+          <a id="button" href="https://keksgenuss.de" class="btn btn-main"><i class="icon-disc-outline"></i> {{ i18n "go_cookie" | markdownify }}</a>
+          <h2 id="message" class=""></h2><!--{{ i18n "404_message" | markdownify }}--
         </div>
-        <h1>404</h1>
+        <h1 id="title">4😧<span class="flipH">4</span></h1>
       </div>
-    </div>
+    </div>-->
   </div>
 </section>
+
+
+<script>
+  // Define an object that contains the translations for each language
+  var translations = {
+    'en': {
+      'message': 'Hoppla. Sorry ... Somehow I can\'t find the page you are looking for. But maybe I can interest you in a (real) cookie?',
+      //'title': '4😧4',
+      'btn_cookie': 'To great Cookies...'
+    },
+    'de': {
+      'message': 'Hoppla. Tut mir leid ... Irgendwie kann ich die Seite nicht (mehr) finden, nach der Ihr sucht. Aber vielleicht kann ich Euch Appetit auf Kekse machen?',
+      //'title': '4😧4',
+      'btn_cookie': 'Zu viel Keksgenuss...'
+    }
+  };
+  
+  // Get the browser language preference using the navigator object
+  var lang = navigator.language || navigator.userLanguage;
+  
+  // If the language is not supported, use English as the default
+  if (!translations[lang]) {
+    lang = 'de';
+  }
+  
+  // Get the HTML elements that need to be translated
+  /*var title = document.getElementById('title');*/
+  var message = document.getElementById('message');
+  var button = document.getElementById('btn_cookie');
+  
+  // Replace the elements' content with the corresponding translations
+  /*title.innerHTML = translations[lang]['title'];*/
+  message.innerHTML = translations[lang]['message'];
+  button.innerHTML = translations[lang]['btn_cookie'];
+</script>
+
 
 {{ end }}

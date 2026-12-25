@@ -1,34 +1,115 @@
 .page-404 {
   display: flex;
-  align-items: center;
+  //align-items: center;
+  margin:auto;
+  width:60vw;
   min-height: calc(100vh - (100px + 205px));
   @include desktop {
     min-height: calc(100vh - (90px + 205px));
   }
-  text-align: center;
+  /*text-align: center;*/
   h1 {
-    font-size: 300px;
+    font-size: 72px;/*300*/
     font-weight: bold;
     @include tablet {
-      font-size: 150px;
+      font-size: 36px;
     }
     @include mobile {
-      font-size: 130px;
+      font-size: 32px;/*130*/
     }
     @include mobile-xs {
-      font-size: 90px;
+      font-size: 22px;/*90*/
     }
   }
   h2 {
-    text-transform:uppercase;
+    //text-transform:uppercase;
     font-size: 20px;
-    letter-spacing: 4px;
+    //letter-spacing: 4px;
     font-weight: bold;
     margin-top: 30px;
   }
-  .btn-main {
-    margin-top: 40px;
-    margin-bottom: 50px;
+  .container {
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-flow: column wrap;
+    //justify-content: space-around;//
+
+    .logotile {
+      width: 100%;//calc(25vw - 2*8px);
+      height: auto;
+      display: flex;
+      flex-flow: row wrap;
+      align-items: flex-start;
+      a {
+        width: 25%;
+        aspect-ratio: 1/1;
+        //transition: padding 1s; //ineffective
+        :hover {
+          border:gray solid 1px;
+          padding:5px;
+          transition: border 0.5s;
+          transition: padding 0.5s;
+        }
+      }
+      div {
+        width: 75%;
+      }
+    }
+    .actiontile {
+      width: calc(100% - 2*8px);
+      //height: auto;
+      display:flex;
+      flex-flow: row wrap;
+      justify-content: space-around;
+      //align-content: start;
+      //align-items: stretch;
+      color:white;
+      p {
+        font-size: 20px;
+        color:$primary-color;
+      }
+      p.message {
+        //font-size: 20px;
+        color:revert;
+      } 
+    } 
+    .tile {
+      //display: flex;
+      //flex-flow: column;
+      /*flex-direction: column;*/
+      //aspect-ratio: 1 / 1;
+      width:48rem;
+      //min-width:30rem;
+      //min-height: 50%;
+      //background-color: #FAFAFA;
+      border: 1px solid white;
+      margin-bottom: 12px;
+      //padding:2.5%;
+      font-size: 18px;
+
+      /* * {
+        flex: 1 0%;
+      }*/
+      .btn-main {
+        margin: auto;
+        width: 100%;
+      }
+    }
+  }
+
+  .btn-liin {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 7px;
+    text-align: center;
+    outline: none;
+    text-decoration: none !important;
+    color: #ffffff !important;
+    border-radius: 16px;
+    background-color: #0A66C2;
+    font-family: "SF Pro Text", Helvetica, sans-serif;
   }
   .img404{
     background-image: url(../images/404.webp);
