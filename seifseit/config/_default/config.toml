@@ -128,7 +128,7 @@ success_image = "images/paper-plane.svg"
 ################################# Google map ##################################
 [params.gmap]
 enable = false
-gmap_api = "AIzaSyCcABaamniA6OL5YvYSpB3pFMNrXwXnLwU"
+gmap_api = "ADD API KEY HERE"
 map_latitude = "48.888187"
 map_longitude = "9.201936"
 map_marker = "images/marker.png"
