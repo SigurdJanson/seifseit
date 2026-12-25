@@ -150,16 +150,16 @@
         {{ end }}
       <div class="col-md-12">
         <div class="tabCommon">
-          <ul class="nav nav-tabs">
+          <ul class="nav nav-tabs" role="tablist">
             {{ range $index, $elements := .tabs }}
-            <li {{ if eq $index 0 }} class="active" {{ end }}>
+            <li id="abouttab-{{$index}}" {{ if eq $index 0 }} class="active" aria-selected="true" {{ else }} aria-selected="false" {{ end }} role="tab" aria-controls="tabpanel-{{$index}}">
               <a href="#{{ .name | urlize }}" data-toggle="tab">{{ .name }}</a>
             </li>
             {{ end }}
           </ul>
           <div class="tab-content">
             {{ range $index, $elements := .tabs }}
-            <div id="{{ .name | urlize }}" class="tab-pane fade {{ if eq $index 0 }} active in {{ end }}">
+            <div id="{{ .name | urlize }}" class="tab-pane fade {{ if eq $index 0 }} active in {{ end }}" role="tabpanel" aria-labelledby="abouttab-{{$index}}">
               {{ .content | $.Page.RenderString (dict "display" "block") }}
             </div>
             {{ end }}

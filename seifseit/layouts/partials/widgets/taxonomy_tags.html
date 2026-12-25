@@ -1,0 +1,22 @@
+<div class="widget widget-tag">
+  {{ $Selected := and (eq $.Page.Kind "term") (eq $.Page.Type "tags") }}
+  <div class="widget-head">
+    <h4 class="widget-title">{{ i18n "tags" }}</h4>
+    {{- if $Selected }}
+      {{ $super := site.GetPage "/writing" }}<!-- TODO: remove hard coded address -->
+      <a href="{{ $super.Permalink }}" class="clearbtn"><i class="icon-close-circle-outline"></i>{{ i18n "Clear-Categories" }}</a>
+    {{- end}}
+  </div>
+  {{- if isset site.Taxonomies "tags" }}
+  {{- if not (eq (len site.Taxonomies.tags) 0) }}
+  <ul class="widget-tag-list">
+    {{- range site.Taxonomies.tags.ByCount }}
+    <li>
+      {{ $Selected := and (eq $.Page.Kind "term") (eq $.Page.Type "tags") (eq (urlize $.Page.Title) (urlize .Page.Title)) }}
+      <a href="{{ .Page.RelPermalink }}"{{ if $Selected }} class="current"{{ end }}>{{ .Page.Title }} <span class="taxbadge">{{ .Count }}</span></a>
+    </li>
+    {{- end }}
+  </ul>
+  {{- end }}
+  {{- end }}
+</div>
