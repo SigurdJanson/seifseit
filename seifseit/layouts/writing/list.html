@@ -38,13 +38,11 @@
                 {{ $authors := slice }}{{ if reflect.IsSlice .Params.author }}{{ $authors = .Params.author }}{{ else }}{{ $authors = (slice .Params.author) }}{{ end -}}
                 {{ range $index, $elements := $authors -}}
                   {{ if ne $index 0 }}, {{ end }}
-                    {{ if eq . "Jan Seifert" }}
-                      <a class="text-primary" href="{{ `author/` | relLangURL }}{{ . | urlize }}">
-                    {{ end }}
-                    {{ . -}}
-                    {{ if eq . "Jan Seifert" -}}
-                      </a>
-                    {{- end }}
+                  {{ $authorSlug := . | urlize }}
+                  {{ $authorPage := site.GetPage (printf "author/%s" $authorSlug) }}
+                  {{ if $authorPage }}<a class="text-primary" href="{{ $authorPage.RelPermalink }}">{{ end }}
+                  {{ . }}
+                  {{ if $authorPage }}</a>{{ end }}
                 {{- end }}
               </li>
               <li><i class="icon-pricetag-outline"></i>
