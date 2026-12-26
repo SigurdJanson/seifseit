@@ -83,12 +83,12 @@ ordered = false
 [params]
 logo = "images/globe-detailed.svg"
 logo_width = "80px"
-# OpenGraph / Twitter Card metadata
 description = "Jan Seifert: User Experience Design Lead, Organisations- und Behavioural Design."
 author = "Jan Seifert"
 image = "images/logo.svg" # this image will be used as fallback if a page has no image of its own
 
 # own variables
+mediumUsername = "@jan.seifert"
 firstyearinux = "2005-11-01T00:00:00+01:00"
 nprojects = "80"
 nCustomers = "38"
