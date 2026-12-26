@@ -18,7 +18,7 @@ The json file has a format:
 Usage: {{< imageref tag="images" by="von" >}}
 */}}
 {{ if .IsNamedParams -}}
-{{ $jsondata := index $.Site.Data.imagerefs $.Params.tag }}
+{{ $jsondata := index hugo.Data.imagerefs $.Params.tag }}
 <ul>
     {{ range sort $jsondata  "author" "asc" -}}
     {{ if .image }} 

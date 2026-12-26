@@ -1,3 +1,7 @@
+@use "../variables" as *;
+@use "../mixins" as *;
+@use "../media-query" as *;
+
 .portfolio-work {
   padding: 80px 0;
 

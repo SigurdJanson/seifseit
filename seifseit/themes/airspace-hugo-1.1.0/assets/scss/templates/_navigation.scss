@@ -1,3 +1,7 @@
+@use "../variables" as *;
+@use "../mixins" as *;
+@use "../media-query" as *;
+
 .navigation {
   background: #fff;
   padding: 20px 0;

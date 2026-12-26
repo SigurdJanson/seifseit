@@ -4,7 +4,7 @@ baseURL = "https://seifseit.de"
 title = "seifseit"
 theme = "airspace-hugo-1.1.0"
 # Default time zone for time stamps; use any valid [tz database name](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones#List)
-timeZone = "CET"
+timeZone = "Europe/Berlin" #-- "CET"
 # Number of posts per page in list view
 paginate = "10"
 # Post excerpt length
@@ -167,7 +167,7 @@ alt = "Mastodon"
 [[params.social]]
 icon = "icon-logo-linkedin" #ionicon pack v2 : https://ionicons.com/v2/
 link = "www.linkedin.com/in/jan-seifert-changitor"
-alt = "Linked In"
+alt = "LinkedIn"
 
 [[params.social]]
 icon = "icon-seifseit-xing" #
@@ -247,12 +247,15 @@ attributes = "defer"
 
 ################################# English translation #########################
 [languages.en]
-languageName = "English"
-languageCode = "en-GB"
+#-- languageName = "English"
+label = "English"
+#-- languageCode
+locale = "en-GB"
 contentDir = "content/english"
 weight = 2
 disabled = false
-languageDirection = 'ltr'
+#-- languageDirection = 'ltr'
+direction = 'ltr'
 
 [languages.en.params]
 copyrightowner = "by [Jan Seifert](/)."
@@ -269,13 +272,16 @@ weight = 5
 
 ################################# German translation ##########################
 [languages.de]
-languageName = "Deutsch"
-languageCode = "de-DE"
+#-- languageName = "Deutsch"
+label = "Deutsch"
+#-- languageCode = "de-DE"
+locale = "de-DE"
 contentDir = "content/german"
 weight = 1
 disabled = false
-languageDirection = 'ltr'
-##title = 'Projekt'
+#-- languageDirection = 'ltr'
+direction = 'ltr'
+#-- title = 'Projekt'
 
 
 [languages.de.params]

@@ -1,3 +1,7 @@
+@use "../variables" as *;
+@use "../mixins" as *;
+@use "../media-query" as *;
+
 .service {
   text-align: center;
   padding: 90px 0;

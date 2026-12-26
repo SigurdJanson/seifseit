@@ -1,3 +1,7 @@
+@use "../variables" as *;
+@use "../mixins" as *;
+@use "../media-query" as *;
+
 .feature {
   background: url("../img/feature-bg.jpg");
   background-position: 50% 94px;

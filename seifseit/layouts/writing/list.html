@@ -19,7 +19,7 @@
       </div>
       {{ end }}
       <div class="col-md-8">
-        {{ $paginator := .Paginate .Data.Pages -}}
+        {{ $paginator := .Paginate .Pages -}}
         {{ range $paginator.Pages -}}
         <div class="post">
           <div class="post-media post-thumb">

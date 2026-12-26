@@ -1,3 +1,7 @@
+@use "../variables" as *;
+@use "../mixins" as *;
+@use "../media-query" as *;
+
 .coming-soon {
   background: url("../images/backgrounds/coming-soon.jpg");
   background-repeat: no-repeat;

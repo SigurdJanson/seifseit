@@ -1,8 +1,11 @@
 /* Put custom SCSS rules in this file */
 /* Documentation: https://sass-lang.com/documentation */
 
-//@import 'variables.scss';
-@import 'fontinclude.scss';
+/* Variables and mixins are loaded via style.scss's @use statements
+   in the concatenated bundle. Do NOT add @use/@import here — they must
+   appear before all other rules, which is impossible after concatenation. */
+
+/* Font faces are in static/css/fonts.css (linked separately in head.html). */
 
 body {
     font-size: 15px;

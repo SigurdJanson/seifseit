@@ -29,10 +29,10 @@
   {{ end -}}
   <meta name="twitter:title" content="{{ with .Title }}{{ . }}{{ else }}{{ site.Title }}{{ end }}"/>
   <meta name="twitter:description" content="{{ with .Description }}{{ . }}{{ else }}{{ if .IsPage }}{{ .Summary }}{{ else }}{{ with site.Params.description }}{{ . }}{{ end }}{{ end }}{{ end }}"/>
-  {{ with site.Social.twitter -}}<meta name="twitter:site" content="@{{ . }}"/>{{ end -}}
-  {{ range site.Authors }}
-    {{ with .twitter -}}<meta name="twitter:creator" content="@{{ . }}"/>{{ end -}}
-  {{ end -}}
+  {{ range site.Params.social }}
+    {{ if eq .alt "Mastodon" }}<link rel="me" href="{{ .link }}">{{ end }}
+    {{ if eq .alt "LinkedIn" }}<link rel="me" href="{{ .link }}">{{ end }}
+  {{ end }}
 
   {{ template "_internal/opengraph.html" . }}
   {{ template "_internal/google_analytics.html" . }}

@@ -12,7 +12,7 @@
 
         <div>
           <div class="shuffle-wrapper">
-            {{ range sort $.Site.Data.pubs.papers.pubs "year" "desc" -}}
+            {{ range sort hugo.Data.pubs.papers.pubs "year" "desc" -}}
             {{ $pubtype := humanize .howpublished}}
             <div class="pub-item pub-{{- $pubtype }} infotip shuffle-item" data-groups="[&quot;{{- $pubtype -}}&quot;]">
               <span class="infotiptext">{{i18n $pubtype}}</span>
@@ -65,7 +65,7 @@
                 <input type="radio" name="shuffle-filter" value="all" checked="checked">{{ i18n "all" }}
               </label>
               {{ $categories := slice -}}
-              {{ range $.Site.Data.pubs.papers.pubs -}}
+              {{ range hugo.Data.pubs.papers.pubs -}}
               {{ $categories = $categories | append (humanize .howpublished) -}}
               {{ end -}}
               {{ range ( $categories | uniq ) | sort  -}}

@@ -52,11 +52,11 @@
                   {{ $selected := false -}}
                   {{ if eq $pageLang .Lang -}}
                   <option id="{{ $translation.Language }}" value="{{ $translation.RelPermalink }}" selected>
-                    {{- .LanguageName -}}
+                    {{- .Language.Label -}}
                   </option>
                   {{ else -}}
                   <option id="{{ $translation.Language }}" value="{{ $translation.RelPermalink }}">
-                    {{- .LanguageName -}}
+                    {{- .Language.Label -}}
                   </option>
                   {{- end }}
                   {{- end }}

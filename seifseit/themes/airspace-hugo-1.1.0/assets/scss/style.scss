@@ -1,61 +1,61 @@
-@import 'variables.scss';
+@use 'variables.scss' as *;
 
-@import 'mixins.scss';
+@use 'mixins.scss' as *;
 
-@import 'media-query.scss';
+@use 'media-query.scss' as *;
 
-@import 'typography.scss';
+@use 'typography.scss' as *;
 
-@import 'common.scss';
+@use 'common.scss' as *;
 
-@import 'main.scss';
+@use 'main.scss' as *;
 
-@import 'templates/_header.scss';
+@use 'templates/_header.scss' as *;
 
-@import 'templates/_navigation.scss';
+@use 'templates/_navigation.scss' as *;
 
-@import 'templates/_slider.scss';
+@use 'templates/_slider.scss' as *;
 
-@import 'templates/_call-to-action.scss';
+@use 'templates/_call-to-action.scss' as *;
 
-@import 'templates/_service.scss';
+@use 'templates/_service.scss' as *;
 
-@import 'templates/_feature.scss';
+@use 'templates/_feature.scss' as *;
 
-@import 'templates/_portfolio.scss';
+@use 'templates/_portfolio.scss' as *;
 
-@import 'templates/_testimonial.scss';
+@use 'templates/_testimonial.scss' as *;
 
-@import 'templates/_contact.scss';
+@use 'templates/_contact.scss' as *;
 
-@import 'templates/_pricing.scss';
+@use 'templates/_pricing.scss' as *;
 
-@import 'templates/_products.scss';
+@use 'templates/_products.scss' as *;
 
-@import 'templates/_single-product.scss';
+@use 'templates/_single-product.scss' as *;
 
-@import 'templates/_clients.scss';
+@use 'templates/_clients.scss' as *;
 
-@import 'templates/_about.scss';
+@use 'templates/_about.scss' as *;
 
-@import 'templates/_instagram.scss';
+@use 'templates/_instagram.scss' as *;
 
-@import 'templates/_user-dashboard.scss';
+@use 'templates/_user-dashboard.scss' as *;
 
-@import 'templates/_single-post.scss';
+@use 'templates/_single-post.scss' as *;
 
-@import 'templates/_backgrounds.scss';
+@use 'templates/_backgrounds.scss' as *;
 
-@import 'templates/_blog-sidebar.scss';
+@use 'templates/_blog-sidebar.scss' as *;
 
-@import 'templates/_blog.scss';
+@use 'templates/_blog.scss' as *;
 
-@import 'templates/_coming-soon.scss';
+@use 'templates/_coming-soon.scss' as *;
 
-@import 'templates/_shopping.scss';
+@use 'templates/_shopping.scss' as *;
 
-@import 'templates/_404.scss';
+@use 'templates/_404.scss' as *;
 
-@import 'templates/_message-sent.scss';
+@use 'templates/_message-sent.scss' as *;
 
-@import 'templates/_footer.scss';
+@use 'templates/_footer.scss' as *;
