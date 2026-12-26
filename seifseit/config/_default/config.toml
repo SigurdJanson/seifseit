@@ -149,7 +149,7 @@ expire_days = 2
 ################################# counter.dev analytics #######################
 # This is a [privacy-friendly alternative](https://counter.dev/privacy.html) to Google Analytics & Co.
 [params.counter]
-enable = true
+enable = false # currently analytics are off
 # counter.dev username, see https://counter.dev/setup.html
 username = ""
 
