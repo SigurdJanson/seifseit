@@ -42,6 +42,7 @@
               <li>
                 <div class="select-language">
                 <select id="select-language" onchange="location = this.value;" title={{i18n "Select_language"}}>
+                  <selectedcontent></selectedcontent>
                   {{ $translations := .Page.AllTranslations }}{{ if eq .Page.Kind "404" }}{{ $translations = site.Home.AllTranslations }}{{ end -}}
                   {{ range $translations -}}
                   <option value="{{ .RelPermalink }}"{{ if eq .Lang $.Page.Lang }} selected{{ end }}>
