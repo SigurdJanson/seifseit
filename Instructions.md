@@ -73,6 +73,8 @@ This file needs to be located in the top directory of a site.
 
 It must contain `AddDefaultCharset UTF-8`. If not, the server will not deliver files as utf-8 which breaks umlauts and other characters.
 
+It must not contain `Options All`. That includes `FollowSymLinks`. If the server does not allow it in this file, every request ends with error 500. You will not see this locally, because `hugo server` ignores the file.
+
 ## The Solution
 
 The solution for humans.txt was taken from a [discourse discussion](https://discourse.gohugo.io/t/htaccess-humans-txt-with-template-logic/27624).
@@ -100,7 +102,7 @@ deny from all
 </Files>
 
 # Prevent directory listings
-Options All -Indexes
+Options -Indexes
 
 ########## Begin - Spam bot protection
 #
