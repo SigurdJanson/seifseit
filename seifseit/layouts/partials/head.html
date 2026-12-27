@@ -57,7 +57,7 @@
   {{ $styles := slice (resources.Get "scss/style.scss") (resources.Get "scss/custom.scss") | resources.Concat "scss/bundled.scss" | toCSS | minify -}}
   <link rel="stylesheet" href="{{ $styles.RelPermalink }}" media="screen">
 
-  <link rel="stylesheet" href="css/fonts.css" media="screen">
+  <link rel="stylesheet" href="{{ "css/fonts.css" | relURL }}" media="screen">
 
   {{ "<!-- Favicon -->" | safeHTML }}
   {{ partial "favicon.html" . }}
