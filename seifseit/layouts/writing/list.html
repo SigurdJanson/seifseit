@@ -22,7 +22,7 @@
     {{ range .Data.Pages -}}
       {{ $cats := .Params.categories -}}
       {{ if not (reflect.IsSlice $cats) }}{{ $cats = slice ($cats) }}{{ end -}}
-      {{ range $cats }}{{ $categories = $categories | append . }}{{ end -}}
+      {{ range $cats }}{{ if . }}{{ $categories = $categories | append . }}{{ end }}{{ end -}}
     {{ end -}}
     {{ range ( $categories | uniq | sort ) -}}
     <label class="btn btn-filter">
@@ -42,7 +42,7 @@
     {{ range .Data.Pages -}}
       {{ $ts := .Params.tags -}}
       {{ if not (reflect.IsSlice $ts) }}{{ $ts = slice ($ts) }}{{ end -}}
-      {{ range $ts }}{{ $tags = $tags | append . }}{{ end -}}
+      {{ range $ts }}{{ if . }}{{ $tags = $tags | append . }}{{ end }}{{ end -}}
     {{ end -}}
     {{ range ( $tags | uniq | sort ) -}}
     <label class="btn btn-filter">
@@ -62,7 +62,7 @@
     {{ range .Data.Pages -}}
       {{ $ls := .Params.languages -}}
       {{ if not (reflect.IsSlice $ls) }}{{ $ls = slice ($ls) }}{{ end -}}
-      {{ range $ls }}{{ $langs = $langs | append . }}{{ end -}}
+      {{ range $ls }}{{ if . }}{{ $langs = $langs | append . }}{{ end }}{{ end -}}
     {{ end -}}
     {{ range ( $langs | uniq | sort ) -}}
     <label class="btn btn-filter">
@@ -72,8 +72,8 @@
   </div>
 </div>
 
-<!-- Writing items with Shuffle.js — 3-column grid -->
-<div class="row dual-filter-wrapper">
+<!-- Writing items — 3-column grid, show/hide filtering (no Shuffle.js) -->
+<div class="row writing-grid">
   {{ range .Data.Pages -}}
   {{ $cats := .Params.categories -}}
   {{ if not (reflect.IsSlice $cats) }}{{ $cats = slice ($cats) }}{{ end -}}
@@ -84,7 +84,7 @@
   {{ $langs := .Params.languages -}}
   {{ if not (reflect.IsSlice $langs) }}{{ $langs = slice ($langs) }}{{ end -}}
   {{ $langsJson := apply $langs "urlize" "." | jsonify -}}
-  <div class="col-md-4 writing-item shuffle-item"
+  <div class="col-md-4 writing-item"
        data-categories="{{ $catsJson }}"
        data-tags="{{ $tagsJson }}"
        data-languages="{{ $langsJson }}">
