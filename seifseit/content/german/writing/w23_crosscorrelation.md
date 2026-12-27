@@ -1,5 +1,5 @@
 ---
-title: "Die Kreuzkorrelationsfunction in R"
+title: "Die Kreuzkorrelationsfunktion in R"
 date: 2020-03-18
 author: Jan Seifert
 image : "images/blog/crosscorrelation.webp"
