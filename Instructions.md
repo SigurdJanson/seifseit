@@ -1,7 +1,17 @@
 # Hugo
 
-Always use the **extended** version to allows SCSS.
+Always use the **extended** version to allow SCSS. `/* still necessary? */`
 
+```sh
+# Allow access to drive (if necessary) (see https://t1p.de/pxamb)
+sudo snap connect hugo:removable-media
+
+# Live server with aut update (https://t1p.de/gp5xf)
+hugo server *%
+hugo server --navigateToChanged
+# build the site to the 'public' directory (https://t1p.de/gp5xf)
+hugo build *%
+```
 
 
 # Structure
@@ -35,14 +45,23 @@ The layout is "about.html".
 | cta | true/false |
 
 
-**Fun facts**. A list of numbers, when these scroll into the viewport they start counting from zero to the designated value. As `count` argument the layout supports numeric values and short codes.
+**'Fun facts' Element**. A list of numbers, when these scroll into the viewport they start counting from zero to the designated value. As `count` argument the layout supports numeric values and short codes.
 
 
 # Theme
 
 Several templates, ... from the theme have been overwritten by templates with the same name in the project folder.
 
+## Icons
+
 Ionicons version of the theme was v2. I have updated this to [v5.5.2](https://github.com/saulodias/ionicons-font/tree/master).
+
+How to use icons:
+```html
+<!-- <i class="icon-[name]"/>, e.g.: -->
+<i class="icon-logo-ionic"/>
+```
+Find icon names [in the library](https://ionic.io/ionicons).
 
 
 
@@ -165,7 +184,7 @@ The format is defined in the hugo folder under "jabref_export\json.layout".
 
 # Hugo Language
 
-Hugo has no built-in function To identify the type of a variable. [Workarounds on Git](https://github.com/kaushalmodi/hugo-debugprint/blob/master/layouts/partials/debugprint.html).
+Hugo has no built-in function to identify the type of a variable. [Workarounds on Git](https://github.com/kaushalmodi/hugo-debugprint/blob/master/layouts/partials/debugprint.html).
 
 
 ## Shortcodes
