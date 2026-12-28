@@ -23,7 +23,7 @@ about:
   enable: true
   title: "Über mich"
   description: "User Experience Design Lead, Organisationsdesign, Behavioural Design, und ein klein wenig Wissenschaftskommunikation."
-  content: "Ich bin Jan, Lead UX Design bei [UID](https://www.uid.com). Ich leite eine Vielzahl von Projekten. Ich unterstütze, unterrichte und ermutige. Ich fördere die Fähigkeiten von Organisationen im UX Design und schaffe Umgebungen, in denen nutzerzentriertes Arbeiten seine ganze Wucht entfalten kann. Essentiell dabei sind die speziellen Anforderungen im Projekt, die Bedürfnisse meiner Kunden und deren Kunden und Nutzer. Dann stellt Euch darauf ein."
+  content: "Ich bin Jan, Lead UX Design bei [UID](https://www.uid.com). Ich leite eine Vielzahl von Projekten. Ich unterstütze, bilde aus und ermutige. Ich fördere die Fähigkeiten von Organisationen im UX Design und schaffe Umgebungen, in denen nutzerzentriertes Arbeiten seine ganze Wucht entfalten kann. Essentiell dabei sind die speziellen Anforderungen im Projekt, die Bedürfnisse meiner Kunden und deren Kunden und Nutzer. Dann stellt Euch darauf ein."
   image: "images/logo.svg"
 
 
