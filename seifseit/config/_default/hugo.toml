@@ -83,16 +83,16 @@ ordered = false
 [params]
 logo = "images/globe-detailed.svg"
 logo_width = "80px"
-description = "Jan Seifert: User Experience Design Lead, Organisations- und Behavioural Design."
+description = "Jan Seifert: User Experience Design Lead und Behavioural Design"
 author = "Jan Seifert"
 image = "images/logo.svg" # this image will be used as fallback if a page has no image of its own
 
 # own variables
 mediumUsername = "@jan.seifert"
 firstyearinux = "2005-11-01T00:00:00+01:00"
-nprojects = "80"
-nCustomers = "38"
-nResearchContacts = "266"
+nprojects = "92"
+nCustomers = "57"
+nResearchContacts = "268"
 
 ################################# Sidebar widgets #############################
 [params.widgets]
@@ -247,14 +247,11 @@ attributes = "defer"
 
 ################################# English translation #########################
 [languages.en]
-#-- languageName = "English"
 label = "English"
-#-- languageCode
 locale = "en-GB"
 contentDir = "content/english"
 weight = 2
 disabled = false
-#-- languageDirection = 'ltr'
 direction = 'ltr'
 
 [languages.en.params]
@@ -272,16 +269,12 @@ weight = 5
 
 ################################# German translation ##########################
 [languages.de]
-#-- languageName = "Deutsch"
 label = "Deutsch"
-#-- languageCode = "de-DE"
 locale = "de-DE"
 contentDir = "content/german"
 weight = 1
 disabled = false
-#-- languageDirection = 'ltr'
 direction = 'ltr'
-#-- title = 'Projekt'
 
 
 [languages.de.params]

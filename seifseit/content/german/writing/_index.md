@@ -1,5 +1,5 @@
 ---
-title: "Geschriebenes"
+title: "Beiträge"
 description: "Blog Artikel, white paper, wissenschaftliche Arbeiten, Fallstudien und mehr"
 draft: false
 bg_image: "images/writings-bg.webp"
