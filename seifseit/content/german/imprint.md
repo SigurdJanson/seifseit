@@ -46,6 +46,7 @@ Seifseit.de wäre ohne die folgenden Angebote nicht möglich gewesen:
 * [Krita](https://krita.org)  
 * [R - das R Projekt für statistische Berechnungen](http://www.r-project.org/)
 * Die [Autoren des Themes](https://gethugothemes.com/) dieser Hugo-Seite. Das Theme ist das [airspace theme](https://github.com/themefisher/airspace-hugo)
+* Die Macher der ['Ionicon' Icon Bibliothek](https://ionic.io/ionicons)
 
 
 Die meisten dieser Tools sind Open Source Software. Bitte helft mit die Macher von freier Software zu unterstützen und ihren unermüdlichen Einsatz zu belohnen.

@@ -46,7 +46,7 @@ seifseit.de would not have been possible without the following:
 * [Krita](https://krita.org)  
 * [R - the R project for statistical computing](http://www.r-project.org/)
 * The [theme creators](https://gethugothemes.com/) of this Hugo site which is the [airspace theme](https://github.com/themefisher/airspace-hugo)
-
+* The designers of the ['Ionicon' Icon Library](https://ionic.io/ionicons)
 
 Most of these tools are Open Source software. Please support the makers of free software and their tireless efforts!
 
