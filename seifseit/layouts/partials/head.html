@@ -14,7 +14,7 @@
   {{ $image_ext := trim (path.Ext $image_path | lower) "." -}}
   {{ if fileExists $image_path_local -}}
     <meta property="og:image" content="{{ $image_path | absURL }}" />
-    {{/* If not SVG, read image aspect ratio and define Twitter Card and Open Graph width and height  */ -}}
+    {{- /* If not SVG, read image aspect ratio and define Twitter Card and Open Graph width and height  */ -}}
     {{ if ne $image_ext "svg" -}}
       {{ with (imageConfig $image_path_local) -}}
       {{ if (and (gt .Width 144) (gt .Height 144)) -}}
