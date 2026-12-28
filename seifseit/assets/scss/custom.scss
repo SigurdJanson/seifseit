@@ -82,9 +82,21 @@ section.feature.bg-2 > div > div > div {
 // menu: language selector
 // https://tutorialdeep.com/live-editor/css-style-select-dropdown-change-arrow/
 .select-language {
-    position: relative; // anchor the :after arrow to this box, not the navbar
+    position: relative; // anchor the :before/:after icons to this box, not the navbar
     margin-left:3rem;
-    width: 12rem; // wide enough for the longest word + arrow clearance
+    width: 12.5rem; // room for globe icon + longest word + arrow clearance
+
+    &:before { // globe icon in front of the selected language
+        font-family: "Ionicons";
+        content: '\eabd'; // icon-earth-outline \eabd
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        font-size: 14px;
+        padding: 11px 15px;
+        pointer-events: none;
+    }
 
     &:after {
         font-family: "Ionicons";
@@ -279,17 +291,6 @@ div.pub-Book::marker {
     }
 }
 
-
-// ==========================================================================
-// UNIFIED FILTER BUTTONS
-// Shared by projects, publications, and writings
-// ==========================================================================
-.filter-group {
-    margin-bottom: 30px;
-
-    .filter-label {
-        display: block;
-        font-size: 13px;
 
 // ==========================================================================
 // UNIFIED FILTER BUTTONS
