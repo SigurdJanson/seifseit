@@ -272,6 +272,13 @@ div.pub-Book::marker {
     /* Other styles here */
 }
 
+.icon-seifseit-bizzfed {
+    background: center/20px url('/images/ico_bizzfed.svg');
+    height: 20px;
+    width: 20px;
+    display: block;
+}
+
 .icon-seifseit-gcupa {
     background: center/20px url('/images/ico_gcupa.svg');
     height: 20px;
@@ -279,6 +286,7 @@ div.pub-Book::marker {
     display: block;
     /* Other styles here */
 }
+
 
 // BUTTONS ========================================
 .btn-light {
