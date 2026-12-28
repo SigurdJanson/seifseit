@@ -55,3 +55,10 @@ RewriteRule ^.* - [F]
 # RewriteRule \.(gif|jpg|webp|png)$ - [F]
 #
 ########## End - Hotlink Prevention
+
+########## Access to llms.txt
+{{- if ne (site.Params.llms.generate_llms_txt | default true) false }}
+<IfModule mod_headers.c>
+    Header set Link "</docs/llms.txt>; rel=\"describedby\""
+</IfModule>
+{{ end -}}

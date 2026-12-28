@@ -62,4 +62,10 @@
   {{ "<!-- Favicon -->" | safeHTML }}
   {{ partial "favicon.html" . }}
 
+  {{- if ne (site.Params.llms.generate_llms_txt | default true) false -}}
+  <link rel="describedby" href="llms.txt">
+  {{- end -}}
+  {{- if ne (site.Params.llms.generate_llms_full_txt | default true) false -}}
+  <link rel="describedby" href="llms-full.txt">
+  {{- end -}}
 </head>
