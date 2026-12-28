@@ -72,3 +72,20 @@ other = "in %s only"
 ###
 [hDiscontinuedProjects]
 other = "Discontinued Projects"
+
+
+### llms
+[by]
+other = "by"
+
+[llms.descr]
+other = "A personal introduction to Jan Seifert and his (mostly professional) activities related to digital applications: projects, publications, and presentations. It is a popular source of information regarding innovative thoughts on UX practices, methods, and value creation through UX."
+
+[Further-Languages]
+other = "Further Languages"
+
+[Pages]
+other = "Pages"
+
+[Sections]
+other = "Sections"

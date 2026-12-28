@@ -1,0 +1,11 @@
+{{- $pages := slice -}}
+{{- range $name := site.MainSections -}}
+  {{- range where (where site.RegularPages "Section" $name) "Params.llms" "ne" false -}}
+    {{- $pages = $pages | append (printf "## %s\n\nURL: %s\n\n%s" .Title .Permalink (.RenderShortcodes | strings.TrimSpace)) -}}
+  {{- end -}}
+{{- end -}}
+# {{ site.Title }}
+
+> {{ or .Description site.Params.description }}
+
+{{ delimit $pages "\n\n---\n\n" }}

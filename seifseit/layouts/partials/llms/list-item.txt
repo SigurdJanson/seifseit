@@ -1,0 +1,14 @@
+{{- /*
+  Renders one llms.txt list entry: - [Title](url): description
+  Expects a page. Prints nothing if the page has no title.
+  Note: .txt extension, so no HTML escaping is applied.
+*/ -}}
+{{- $page := . -}}
+{{- $title := $page.LinkTitle | default $page.Title -}}
+{{- if $title -}}
+  {{- $desc := $page.Description -}}
+  {{- if not $desc -}}{{- $desc = $page.Summary | plainify | truncate 200 -}}{{- end -}}
+  {{- $desc = $desc | plainify | htmlUnescape | strings.TrimSpace -}}
+  {{- $desc = replace $desc "\n" " " -}}
+- [{{ $title | htmlUnescape }}]({{ $page.Permalink }}){{- if $desc }}: {{ $desc }}{{ end -}}
+{{- end -}}

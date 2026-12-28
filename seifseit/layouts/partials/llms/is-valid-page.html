@@ -1,0 +1,50 @@
+{{- /*
+  Does a page pass the llms include/exclude filters?
+  Expects dict: "page", "include" (list), "exclude" (list). Returns true/false.
+
+  Patterns are matched against the page path WITHOUT language prefix,
+  so "/blog/*" works for both /en/blog/... and /blog/... :
+    "/about/"   exact page
+    "/blog/*"   direct children of /blog/ only
+    "/blog/**"  /blog/ and everything below it (recursive)
+
+  An empty include list includes everything.
+*/ -}}
+{{- $page := .page -}}
+{{- $include := .include -}}
+{{- $exclude := .exclude -}}
+
+{{- /* Strip the language prefix: /en/blog/post/ -> /blog/post/ */ -}}
+{{- $url := $page.RelPermalink -}}
+{{- $langPrefix := printf "/%s/" $page.Language.Lang -}}
+{{- if strings.HasPrefix $url $langPrefix -}}
+  {{- $url = printf "/%s" (strings.TrimPrefix $langPrefix $url) -}}
+{{- end -}}
+
+{{- /* Test every pattern once, remembering which list it came from.
+     (No nested partial calls: their return values do not propagate.) */ -}}
+{{- $tests := slice -}}
+{{- range $include -}}{{- $tests = $tests | append (dict "pattern" . "list" "include") -}}{{- end -}}
+{{- range $exclude -}}{{- $tests = $tests | append (dict "pattern" . "list" "exclude") -}}{{- end -}}
+
+{{- $included := eq (len $include) 0 -}}
+{{- $excluded := false -}}
+{{- range $tests -}}
+  {{- $pattern := .pattern -}}
+  {{- $match := false -}}
+  {{- if strings.HasSuffix $pattern "/**" -}}
+    {{- $prefix := strings.TrimSuffix "/**" $pattern -}}
+    {{- $match = or (eq $url $prefix) (strings.HasPrefix $url (printf "%s/" $prefix)) -}}
+  {{- else if strings.HasSuffix $pattern "/*" -}}
+    {{- $dir := strings.TrimSuffix "*" $pattern -}} {{/* "/blog/" */}}
+    {{- $rest := strings.TrimPrefix $dir $url -}}
+    {{- $match = and (strings.HasPrefix $url $dir) (ne $url $dir) (not (strings.Contains (strings.TrimSuffix "/" $rest) "/")) -}}
+  {{- else -}}
+    {{- $match = eq $url $pattern -}}
+  {{- end -}}
+  {{- if $match -}}
+    {{- if eq .list "include" -}}{{- $included = true -}}{{- else -}}{{- $excluded = true -}}{{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- return (and $included (not $excluded)) -}}

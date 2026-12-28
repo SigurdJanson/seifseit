@@ -1,0 +1,100 @@
+{{- /*
+  llms.txt — https://llmstxt.org/
+
+  Generates /llms.txt with three parts: Pages, Sections, Further Languages.
+
+  Respects params.llms (see config/_default/hugo.toml):
+    generate_llms_txt  master switch for this output
+    llmsdescr          i18n key for an additional description line
+    include / exclude  path patterns without language prefix, e.g.:
+                         "/about/"   exact page
+                         "/blog/*"   direct children of /blog/ only
+                         "/blog/**"  /blog/ and everything below it (recursive)
+                       An empty include list means "include everything".
+                       If the same pattern is in both lists, include wins.
+
+  Pages with params.llms = false are skipped everywhere.
+*/ -}}
+
+{{- $llms := site.Params.llms | default dict -}}
+
+{{- /* Master switch */ -}}
+{{- if ne ($llms.generate_llms_txt | default true) false -}}
+
+  {{- /* Filters: an exclude pattern that is also in include is ignored */ -}}
+  {{- $include := $llms.include | default slice -}}
+  {{- $exclude := slice -}}
+  {{- range ($llms.exclude | default slice) -}}
+    {{- if not (in $include .) -}}{{- $exclude = $exclude | append . -}}{{- end -}}
+  {{- end -}}
+
+  {{- /* Other languages of the home page */ -}}
+  {{- $langs := slice -}}
+  {{- range .AllTranslations -}}
+    {{- $t := . -}}
+    {{- if ne $t.Language.Label $.Language.Label -}}
+      {{- with $t.OutputFormats.Get "llms" -}}
+        {{- $langs = $langs | append (printf "- [%s](%s)" $t.Language.Label .Permalink) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{- /* Pages: home, standalone sections, root-level pages */ -}}
+  {{- $pages := slice -}}
+  {{- $home := site.Home -}}
+  {{- $pages = $pages | append (printf "- [%s](%s)" ($home.LinkTitle | default $home.Title | default "Home" | htmlUnescape) $home.Permalink) -}}
+  {{- range where site.Home.Sections "Params.llms" "ne" false -}}
+    {{- $page := . -}}
+    {{- if and (not $page.RegularPagesRecursive) $page.Permalink -}}
+      {{- if partial "llms/is-valid-page.html" (dict "page" $page "include" $include "exclude" $exclude) -}}
+        {{- with partial "llms/list-item.txt" $page -}}{{- $pages = $pages | append . -}}{{- end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- range where site.Home.RegularPages "Params.llms" "ne" false -}}
+    {{- $page := . -}}
+    {{- if partial "llms/is-valid-page.html" (dict "page" $page "include" $include "exclude" $exclude) -}}
+      {{- with partial "llms/list-item.txt" $page -}}{{- $pages = $pages | append . -}}{{- end -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{- /* Sections: every top-level section that contains pages */ -}}
+  {{- $sections := slice -}}
+  {{- range where site.Home.Sections "Params.llms" "ne" false -}}
+    {{- $section := . -}}
+    {{- $items := slice -}}
+    {{- range where $section.RegularPagesRecursive "Params.llms" "ne" false -}}
+      {{- $page := . -}}
+      {{- if partial "llms/is-valid-page.html" (dict "page" $page "include" $include "exclude" $exclude) -}}
+        {{- with partial "llms/list-item.txt" $page -}}{{- $items = $items | append . -}}{{- end -}}
+      {{- end -}}
+    {{- end -}}
+    {{- with $items -}}
+      {{- $title := $section.LinkTitle | default $section.Title | default ($section.Name | humanize) -}}
+      {{- $sections = $sections | append (printf "### %s\n\n%s" ($title | htmlUnescape) (delimit . "\n")) -}}
+    {{- end -}}
+  {{- end -}}
+
+# {{ site.Title }} {{ i18n "by" }} {{ site.Params.author }}
+
+> {{ or .Description site.Params.description }}
+{{- with $llms.llmsdescr }}
+> {{ i18n . }}
+{{- end }}
+
+
+## {{ i18n "Pages" }}
+
+{{ delimit $pages "\n" }}
+
+
+## {{ i18n "Sections" }}
+
+{{ delimit $sections "\n\n" }}
+
+{{ with $langs }}
+## {{ i18n "Further-Languages" }}
+
+{{ delimit . "\n" }}
+{{ end }}
+{{- end -}} {{/* /generate_llms_txt */ -}}
