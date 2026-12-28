@@ -15,6 +15,7 @@ body {
     color:$light;
 }
 
+
 .listintro p {
     font-size:160%;
     font-style: oblique;
@@ -39,6 +40,11 @@ ul {
     list-style-image: url("/images/globe-favicon.svg");
     padding-left: revert;
 }
+
+.post-meta ul {
+    padding-left: unset;
+}
+
 nav ul, ul.counter-box, div.project-details > ul, ul.widget-category-list, ul.address-block, ul.social-icons {
     list-style-type: none;
     list-style-image: none;

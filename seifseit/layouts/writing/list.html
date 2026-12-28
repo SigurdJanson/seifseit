@@ -99,8 +99,8 @@
       <h3 class="post-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
       <div class="post-meta">
         <ul>
-          <li><i class="icon-calendar-outline"></i> {{ time.Format ":date_long" .PublishDate }}</li>
-          <li><i class="icon-people-outline"></i>
+          <li><i class="icon-calendar"></i> {{ time.Format ":date_long" .PublishDate }}</li>
+          <li><i class="icon-people"></i>
             {{ i18n "posted_by" }}
             {{ $authors := slice }}{{ if reflect.IsSlice .Params.author }}{{ $authors = .Params.author }}{{ else }}{{ $authors = (slice .Params.author) }}{{ end -}}
             {{ range $index, $elements := $authors -}}
@@ -112,7 +112,7 @@
               {{ if $authorPage }}</a>{{ end }}
             {{- end }}
           </li>
-          <li><i class="icon-chatbubbles-outline"></i>
+          <li><i class="icon-chatbubbles"></i>
             {{ range $index, $elements:= .Params.languages }}{{ if ne $index 0 }}, {{ end }}{{i18n . }}{{ end }}
           </li>
         </ul>
