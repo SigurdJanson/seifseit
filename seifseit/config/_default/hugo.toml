@@ -175,37 +175,37 @@ username = ""
 [[params.social]]
 icon = "icon-seifseit-mastodon" #ionicon pack v2 : https://ionicons.com/v2/
 link = "https://sueden.social/@usernaut"
-alt = "Mastodon"
+alt = "Find me on Mastodon"
 
 [[params.social]]
 icon = "icon-logo-linkedin" #ionicon pack v2 : https://ionicons.com/v2/
 link = "www.linkedin.com/in/jan-seifert-changitor"
-alt = "LinkedIn"
+alt = "Find me on LinkedIn"
 
 [[params.social]]
 icon = "icon-seifseit-bizzfed" # custom icon
 link = "https://bizzfed.de/@janseifert"
-alt = "Bizzfed"
+alt = "Find me on Bizzfed"
 
 [[params.social]]
 icon = "icon-seifseit-xing" #
 link = "https://www.xing.com/profile/Jan_Seifert7"
-alt = "Xing"
+alt = "Find me on Xing"
 
 [[params.social]]
 icon = "icon-seifseit-medium" #
 link = "https://medium.com/@jan.seifert"
-alt = "Medium.com"
+alt = "Find me on Medium.com"
 
 [[params.social]]
 icon = "icon-seifseit-researchgate" #
 link = "https://www.researchgate.net/profile/Jan-Seifert-2"
-alt = "Research Gate"
+alt = "Find me on Research Gate"
 
 [[params.social]]
 icon = "icon-seifseit-gcupa"
 link = "https://germanupa.de/profile/6932"
-alt = "User Experience Professionals Association"
+alt = "Find me in the User Experience Professionals Association"
 
 ################################# llms.txt #####################################
 [params.llms]
